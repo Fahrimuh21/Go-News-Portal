@@ -1,6 +1,6 @@
-# Fahrinews
+# PortalNews
 
-Fahrinews adalah proyek backend Go untuk portal berita. Saat ini aplikasi berjalan sebagai CLI sederhana yang membaca konfigurasi dari `.env`, lalu melakukan koneksi ke database PostgreSQL menggunakan GORM.
+portalnews adalah proyek backend Go untuk portal berita. Saat ini aplikasi berjalan sebagai CLI sederhana yang membaca konfigurasi dari `.env`, lalu melakukan koneksi ke database PostgreSQL menggunakan GORM.
 
 ## Teknologi
 
