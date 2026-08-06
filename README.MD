@@ -39,7 +39,7 @@ Clone repository, lalu masuk ke direktori proyek:
 
 ```bash
 git clone <repository-url>
-cd fahrinews
+cd portalnews
 ```
 
 Unduh dependency Go:
@@ -60,12 +60,12 @@ DATABASE_HOST=localhost
 DATABASE_PORT=5432
 DATABASE_USER=postgres
 DATABASE_PASSWORD=password
-DATABASE_NAME=fahrinews
+DATABASE_NAME=portalnews
 DATABASE_MAX_OPEN_CONNECTION=10
 DB_MAX_IDLE_CONNECTION=5
 
 JWT_SECRET_KEY=your-secret-key
-JWT_ISSUER=fahrinews
+JWT_ISSUER=portalnews
 ```
 
 Catatan: kode saat ini membaca nilai idle connection dari `DB_MAX_IDLE_CONNECTION`.
@@ -96,19 +96,19 @@ Saat berjalan, aplikasi akan:
 Untuk membuat binary:
 
 ```bash
-go build -o fahrinews .
+go build -o portalnews .
 ```
 
 Jalankan binary:
 
 ```bash
-./fahrinews
+./portalnews
 ```
 
 Di Windows:
 
 ```bash
-fahrinews.exe
+portalnews.exe
 ```
 
 ## Pemeriksaan Kode
