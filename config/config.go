@@ -9,8 +9,8 @@ type App struct {
 	AppPort string `json:"app_port"`
 	AppEnv  string `json:"app_env"`
 
-	JwtSecretKey string `json:"jwt_secret_key"`
-	JwtIssuer    string `json:"jwt_issuer"`
+	JwtSecretKey string `json:"jwt_secret_key"` //ini ada untuk menyimpan data secret key dari jwt, yang akan digunakan untuk membuat token jwt.
+	JwtIssuer    string `json:"jwt_issuer"`     //ini ada untuk menyimpan data issuer dari jwt, yang akan digunakan untuk membuat token jwt.
 }
 
 type PsqlDB struct {
@@ -19,8 +19,8 @@ type PsqlDB struct {
 	User      string `json:"user"`
 	Password  string `json:"password"`
 	DBName    string `json:"db_name"`
-	DBMaxOpen int    `json:"db_max_open"`
-	DBMaxIdle int    `json:"db_max_idle"`
+	DBMaxOpen int    `json:"db_max_open"` //ini ada untuk db max open connection, yang akan digunakan untuk mengatur jumlah koneksi yang dibuka ke database postgresql.
+	DBMaxIdle int    `json:"db_max_idle"` //ini ada untuk db max idle connection, yang akan digunakan untuk mengatur jumlah koneksi yang tidak digunakan.
 }
 
 type CloudflareR2 struct {
@@ -40,6 +40,7 @@ type Config struct {
 }
 
 // menggunakan go viper
+//berguna untuk mengambil dan men set up value dari env ke struct config
 func NewConfig() *Config {
 	return &Config{
 		App: App{
