@@ -1,5 +1,8 @@
 package cmd
 
+//ini akan menjadi sebagai eksekusi utama dari aplikasi ini,
+//karena di dalam file ini terdapat fungsi main yang akan dijalankan pertama kali ketika aplikasi dijalankan.
+
 import (
 	"portalnews/internal/app"
 
