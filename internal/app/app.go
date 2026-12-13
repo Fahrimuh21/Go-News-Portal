@@ -7,6 +7,8 @@ import (
 	"github.com/rs/zerolog/log"
 )
 
+//inisialisasi dari aplikasi untuk menjalankan server
+
 func RunServer() {
 	cfg := config.NewConfig()
 	_, err := cfg.ConnectionPostgres()

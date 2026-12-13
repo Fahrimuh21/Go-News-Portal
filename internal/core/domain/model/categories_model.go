@@ -2,6 +2,8 @@ package model
 
 import "time"
 
+//ini akan menjadi model dari kategori yang akan digunakan untuk menyimpan data kategori dari database,
+
 type Category struct {
 	ID          int        `gorm:"id"`
 	Title       string     `gorm:"title"`

@@ -2,6 +2,9 @@ package config
 
 import "github.com/spf13/viper"
 
+//ini akan menjadi pusat configurasi dari aplikasi ini,
+//karena didalam file ini terdapat semua struct yang akan digunakan untuk menyimpan data configurasi dari aplikasi ini.
+
 type App struct {
 	AppPort string `json:"app_port"`
 	AppEnv  string `json:"app_env"`

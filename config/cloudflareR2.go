@@ -1,5 +1,8 @@
 package config
 
+//ini akan untuk configurasi cloudflare r2,
+// disini lah seperti jembatan untuk menghubungkan aplikasi dengan cloudflare r2,
+
 import (
 	"context"
 

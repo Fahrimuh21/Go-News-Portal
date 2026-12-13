@@ -2,6 +2,8 @@ package model
 
 import "time"
 
+//ini akan menjadi model dari user yang akan digunakan untuk menyimpan data user dari database,
+
 type User struct {
 	ID        int        `gorm:"id"`
 	Name      string     `gorm:"name"`

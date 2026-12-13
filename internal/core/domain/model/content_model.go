@@ -2,6 +2,8 @@ package model
 
 import "time"
 
+//ini akan menjadi model dari content yang akan digunakan untuk menyimpan data content dari database,
+
 type Content struct {
 	ID          int        `gorm:"id"`
 	Title       string     `gorm:"title"`

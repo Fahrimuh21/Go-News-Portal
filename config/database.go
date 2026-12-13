@@ -9,6 +9,9 @@ import (
 	"gorm.io/gorm"
 )
 
+//ini akan menjadi configurasi dari database postgresql,
+//sambungkan dengan env file untuk mendapatkan data configurasi dari database postgresql.
+
 type Postgress struct {
 	DB *gorm.DB
 }

@@ -9,6 +9,8 @@ import (
 	"gorm.io/gorm"
 )
 
+//ini akan menjadi demo user untuk aplikasi ini,
+
 func SeedRoles(db *gorm.DB) {
 	bytes, err := bcrypt.GenerateFromPassword([]byte("admin123"), 14)
 	if err != nil {
