@@ -18,9 +18,10 @@ var startCmd = &cobra.Command{
 	},
 }
 
+// function yang akan dijalankan ketika command start dijalankan, yang akan menjalankan fungsi RunServer dari package app.
 func init() {
 	// startCmd.Flags().StringP("config", "c", "", "config file (default is .env)")
 
-	rootCmd.AddCommand(startCmd)
+	rootCmd.AddCommand(startCmd) //ini untuk menambahkan command start ke dalam root command, yang akan digunakan untuk menjalankan command start ketika aplikasi dijalankan.
 
 }
