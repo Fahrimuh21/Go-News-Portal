@@ -135,6 +135,29 @@ go run .
 
 Command `start` tersedia di kode, namun belum didaftarkan sebagai subcommand aktif pada root command. Saat ini root command langsung menjalankan proses start.
 
+## migrations 
+
+### up 
+ini untuk mengeksekusi file migrasi misal membuat tabel baru, menambah kolom atau mengubah tipe data 
+
+```bash
+ migrate -database "postgres://database_name:database_password@database_host:5432/postgres" -path database/migrations up
+```
+
+### down 
+membatalkan migrasi untuk berada di sebelumnya 
+
+```bash
+ migrate -database "postgres://database_name:database_password@database_host:5432/postgres" -path database/migrations down
+```
+
+### force
+perbaiki struktur tabel
+
+```bash
+ migrate -database "postgres://database_name:database_password@database_host:5432/postgres" -path database/migrations force 1
+```
+
 ## Catatan Pengembangan
 
 - Jangan commit nilai rahasia seperti `JWT_SECRET_KEY` atau password database.
@@ -143,3 +166,6 @@ Command `start` tersedia di kode, namun belum didaftarkan sebagai subcommand akt
 
 ##jalankan migration database
  migrate -database "postgresql://user:password@host:port/postgres?sslmode=require" -path database/migrations up  
+
+
+
