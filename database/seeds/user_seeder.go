@@ -11,6 +11,7 @@ import (
 
 //ini akan menjadi demo user untuk aplikasi ini,
 
+// seed untuk membuat user admin di database postgresql, yang akan digunakan untuk login ke aplikasi ini.
 func SeedRoles(db *gorm.DB) {
 	bytes, err := bcrypt.GenerateFromPassword([]byte("admin123"), 14)
 	if err != nil {
