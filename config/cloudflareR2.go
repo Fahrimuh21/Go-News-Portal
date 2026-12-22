@@ -7,13 +7,13 @@ import (
 	"context"
 
 	"github.com/aws/aws-sdk-go-v2/aws"
-	awsConfig "github.com/aws/aws-sdk-go-v2/config"
+	awsConfig "github.com/aws/aws-sdk-go-v2/config" //untuk mencegah nama yang sama
 	"github.com/aws/aws-sdk-go-v2/credentials"
 	"github.com/rs/zerolog/log"
 )
 
 func (cfg Config) LoadAwsConfig() aws.Config {
-	conf, err := awsConfig.LoadDefaultConfig(context.TODO(),
+	conf, err := awsConfig.LoadDefaultConfig(context.TODO(), //untuk mencegah nama yang sama
 		awsConfig.WithCredentialsProvider(credentials.NewStaticCredentialsProvider(
 			cfg.R2.ApiKey,
 			cfg.R2.ApiSecret,

@@ -21,7 +21,7 @@ func SeedRoles(db *gorm.DB) {
 	admin := model.User{
 		Name:     "Admin",
 		Email:    "admin@mail.com",
-		Password: string(bytes),
+		Password: string(bytes), //ini akan menyimpan password yang sudah di hash ke dalam database postgresql.
 	}
 	if err := db.FirstOrCreate(&admin, model.User{Email: "admin@mail.com"}).Error; err != nil {
 		log.Fatal().Err(err).Msg("Error seeding admin role")
