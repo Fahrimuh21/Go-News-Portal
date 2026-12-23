@@ -1,6 +1,7 @@
 package auth
 
 import (
+	"fmt"
 	"portalnews/config"
 	"portalnews/internal/core/domain/entity"
 	"time"
@@ -10,7 +11,7 @@ import (
 
 type Jwt interface {
 	GenerateToken(data *entity.JwtData) (string, int64, error)
-	VerifyAccessToken(token string) (entity.JwtData, error)
+	VerifyAccessToken(token string) (*entity.JwtData, error)
 }
 
 type Options struct {
@@ -33,26 +34,35 @@ func (o *Options) GenerateToken(data *entity.JwtData) (string, int64, error) {
 	return accessToken, expiresAt.Unix(), nil
 }
 
-func (o *Options) VerifyAccessToken(token string) (entity.JwtData, error) {
+func (o *Options) VerifyAccessToken(token string) (*entity.JwtData, error) {
 	parsedToken, err := jwt.ParseWithClaims(token, &entity.JwtData{}, func(t *jwt.Token) (interface{}, error) {
 		if _, ok := t.Method.(*jwt.SigningMethodHMAC); !ok {
-			return []byte(o.signingKey), nil
+			return nil, fmt.Errorf("unexpected signing method: %v", t.Header["alg"])
 		}
-		return nil, jwt.ErrTokenInvalid
+		return []byte(o.signingKey), nil
 	})
 	if err != nil {
-		return entity.JwtData{}, err
+		return nil, err
 	}
+
 	if !parsedToken.Valid {
-		return entity.JwtData{}, jwt.ErrTokenInvalid
+		claim, ok := parsedToken.Claims.(jwt.MapClaims)
+		if !ok || !parsedToken.Valid {
+			return nil, jwt.ErrTokenInvalidClaims
+		}
+
+		jwtData := &entity.JwtData{
+			UserId: claim["user_id"].(float64),
+		}
+		return jwtData, nil
 	}
-	return parsedToken.Claims.(entity.JwtData), nil
+
+	return nil, fmt.Errorf("invalid token")
 }
 
 func NewJwt(cfg *config.Config) Jwt {
 	opt := new(Options)
 	opt.signingKey = cfg.App.JwtSecretKey
 	opt.issuer = cfg.App.JwtIssuer
-
 	return opt
 }
