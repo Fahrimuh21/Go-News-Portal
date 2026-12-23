@@ -3,11 +3,14 @@ package auth
 import (
 	"portalnews/config"
 	"portalnews/internal/core/domain/entity"
+	"time"
+
+	"github.com/golang-jwt/jwt/v5"
 )
 
 type Jwt interface {
-	GenerateToken(userId float64) (string, error)
-	ValidateToken(tokenString string) (entity.JwtData, error)
+	GenerateToken(data *entity.JwtData) (string, int64, error)
+	VerifyAccessToken(token string) (entity.JwtData, error)
 }
 
 type Options struct {
@@ -15,9 +18,41 @@ type Options struct {
 	issuer     string
 }
 
+func (o *Options) GenerateToken(data *entity.JwtData) (string, int64, error) {
+	now := time.Now().Local()
+	expiresAt := now.Add(time.Hour * 24) // token akan expired dalam 24 jam
+	data.RegisteredClaims.ExpiresAt = jwt.NewNumericDate(expiresAt)
+	data.RegisteredClaims.Issuer = o.issuer
+	data.RegisteredClaims.NotBefore = jwt.NewNumericDate(now)
+	acToken := jwt.NewWithClaims(jwt.SigningMethodHS256, data)
+
+	accessToken, err := acToken.SignedString([]byte(o.signingKey))
+	if err != nil {
+		return "", 0, err
+	}
+	return accessToken, expiresAt.Unix(), nil
+}
+
+func (o *Options) VerifyAccessToken(token string) (entity.JwtData, error) {
+	parsedToken, err := jwt.ParseWithClaims(token, &entity.JwtData{}, func(t *jwt.Token) (interface{}, error) {
+		if _, ok := t.Method.(*jwt.SigningMethodHMAC); !ok {
+			return []byte(o.signingKey), nil
+		}
+		return nil, jwt.ErrTokenInvalid
+	})
+	if err != nil {
+		return entity.JwtData{}, err
+	}
+	if !parsedToken.Valid {
+		return entity.JwtData{}, jwt.ErrTokenInvalid
+	}
+	return parsedToken.Claims.(entity.JwtData), nil
+}
+
 func NewJwt(cfg *config.Config) Jwt {
 	opt := new(Options)
-	opt.signingKey = cfg.Jwt.SigningKey
-	opt.issuer = cfg.Jwt.Issuer
+	opt.signingKey = cfg.App.JwtSecretKey
+	opt.issuer = cfg.App.JwtIssuer
+
 	return opt
 }
