@@ -4,7 +4,6 @@ import (
 	"portalnews/config"
 	"portalnews/lib/auth"
 
-	"github.com/aws/aws-sdk-go-v2/service/s3"
 	"github.com/rs/zerolog/log"
 )
 
@@ -18,8 +17,13 @@ func RunServer() {
 		return
 	}
 	//cloudflare r2
-	cdfR2 := cfg.LoadAwsConfig()
-	_ = s3.NewFromConfig(cdfR2)
+	if cfg.R2.Endpoint != "" || cfg.R2.AccountId != "" || cfg.R2.ApiKey != "" || cfg.R2.ApiSecret != "" {
+		_, err = cfg.NewR2Client()
+		if err != nil {
+			log.Fatal().Err(err).Msg("Error configuring Cloudflare R2")
+			return
+		}
+	}
 
 	_ = auth.NewJwt(cfg)
 }

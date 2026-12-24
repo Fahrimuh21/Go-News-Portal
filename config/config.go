@@ -30,6 +30,7 @@ type CloudflareR2 struct {
 	Token     string `json:"token"`
 	AccountId string `json:"account_id"`
 	PublicUrl string `json:"public_url"`
+	Endpoint  string `json:"endpoint"`
 }
 
 // menampung semua struct
@@ -65,6 +66,7 @@ func NewConfig() *Config {
 			Token:     viper.GetString("CLOUDFLARE_R2_TOKEN"),
 			AccountId: viper.GetString("CLOUDFLARE_R2_ACCOUNT_ID"),
 			PublicUrl: viper.GetString("CLOUDFLARE_R2_PUBLIC_URL"),
+			Endpoint:  viper.GetString("CLOUDFLARE_R2_ENDPOINT"),
 		},
 	}
 }

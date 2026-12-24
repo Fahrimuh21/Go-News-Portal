@@ -1,0 +1,17 @@
+{
+  "name": "portalnews-r2-local",
+  "main": "src/r2-local.js",
+  "compatibility_date": "2026-12-24",
+  "r2_buckets": [
+    {
+      "binding": "R2_BUCKET",
+      "bucket_name": "portalnews-local",
+      "local_dev": {
+        "experimental_s3_credentials": {
+          "accessKeyId": "local-access-key",
+          "secretAccessKey": "local-secret-key"
+        }
+      }
+    }
+  ]
+}

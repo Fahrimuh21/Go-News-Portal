@@ -70,6 +70,33 @@ JWT_ISSUER=portalnews
 
 Catatan: kode saat ini membaca nilai idle connection dari `DB_MAX_IDLE_CONNECTION`.
 
+## Menguji R2 secara lokal dengan Miniflare
+
+Wrangler menjalankan simulasi R2 lokal tanpa membuat bucket Cloudflare atau memerlukan kredensial akun. Endpoint S3 lokal yang dipakai di sini masih eksperimental dan memerlukan Wrangler 4.115.0 atau lebih baru.
+
+1. Pastikan Node.js dan npm tersedia, lalu dari root proyek jalankan:
+
+   ```bash
+   npx wrangler@latest dev
+   ```
+
+   Biarkan proses ini berjalan. Secara default endpoint lokalnya adalah `http://127.0.0.1:8787`.
+
+2. Atur variabel R2 berikut di `.env` aplikasi:
+
+   ```env
+   CLOUDFLARE_R2_BUCKET_NAME=portalnews-local
+   CLOUDFLARE_R2_API_KEY=local-access-key
+   CLOUDFLARE_R2_API_SECRET=local-secret-key
+   CLOUDFLARE_R2_ENDPOINT=http://127.0.0.1:8787/cdn-cgi/local/r2/s3
+   ```
+
+   Access key dan secret di atas adalah kredensial lokal contoh yang harus sama dengan `wrangler.jsonc`; keduanya tidak memberi akses ke bucket Cloudflare hosted. Jika memakai endpoint lokal, `CLOUDFLARE_R2_ACCOUNT_ID` tidak diperlukan. Jangan gunakan kredensial contoh ini untuk R2 hosted.
+
+3. Jalankan aplikasi seperti biasa. Client Go memakai endpoint lokal ketika `CLOUDFLARE_R2_ENDPOINT` diisi. Jika endpoint itu kosong, client memakai endpoint R2 hosted berdasarkan `CLOUDFLARE_R2_ACCOUNT_ID`.
+
+File `wrangler.jsonc` mengaktifkan endpoint S3 lokal untuk bucket simulasi `portalnews-local`. Data lokal disimpan Wrangler di `.wrangler/` dan tidak ikut Git.
+
 ## Menjalankan Aplikasi
 
 Jalankan aplikasi dari root proyek:
