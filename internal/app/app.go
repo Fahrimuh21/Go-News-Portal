@@ -14,7 +14,7 @@ import (
 //inisialisasi dari aplikasi untuk menjalankan server
 
 func RunServer() {
-	cfg := config.NewConfig()
+	cfg := config.NewConfig() //ini akan menjadi konfigurasi dari aplikasi ini, yang akan digunakan untuk mengatur database postgresql, cloudflare r2, jwt, middleware, dan pagination.
 	_, err := cfg.ConnectionPostgres()
 	if err != nil {
 		log.Fatal().Msgf("Error Connecting to database : %v", err)
@@ -29,9 +29,10 @@ func RunServer() {
 		}
 	}
 
-	_ = auth.NewJwt(cfg)
-	_ = middleware.NewMiddleware(cfg)
-	_ = pagination.NewPagination()
+	_ = auth.NewJwt(cfg)              //ini akan menjadi library untuk mengatur JWT, yang akan digunakan untuk autentikasi dan otorisasi di aplikasi ini.
+	_ = middleware.NewMiddleware(cfg) //ini akan menjadi library untuk mengatur middleware, yang akan digunakan untuk mengatur request dan response di aplikasi ini.
+	_ = pagination.NewPagination()    //ini akan menjadi library untuk mengatur pagination, yang akan digunakan untuk mengatur jumlah data yang ditampilkan di aplikasi ini.
+	//cfg digunakan untuk mengatur konfigurasi dari aplikasi ini, seperti database postgresql, cloudflare r2, jwt, middleware, dan pagination.
 
 	app := fiber.New()
 	app.Use(cors.New())
