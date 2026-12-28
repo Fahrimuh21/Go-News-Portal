@@ -67,8 +67,10 @@ func RunServer() {
 	signal.Notify(quit, os.Interrupt)    //menangkap sinyal interrupt
 	signal.Notify(quit, syscall.SIGTERM) //menangkap sinyal sigterm yaitu sinyal penghentian dari so atau deployment
 
+	// Menunggu sinyal penghentian
 	<-quit
 
+	//shutdown server
 	log.Println("Server shutdown of 5 seconds")
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
