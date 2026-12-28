@@ -60,9 +60,9 @@ func RunServer() {
 		}
 	}()
 
-	quit := make(chan os.Signal, 1)
-	signal.Notify(quit, os.Interrupt)
-	signal.Notify(quit, syscall.SIGTERM)
+	quit := make(chan os.Signal, 1)      //membuat chanel untuk menerima sinyal
+	signal.Notify(quit, os.Interrupt)    //menangkap sinyal interrupt
+	signal.Notify(quit, syscall.SIGTERM) //menangkap sinyal sigterm yaitu sinyal penghentian dari so atau deployment
 
 	//ini akan menjadi konfigurasi dari aplikasi ini, yang akan digunakan untuk mengatur database postgresql, cloudflare r2, jwt, middleware, dan pagination.
 	//app adalah instance dari fiber, yang akan digunakan untuk menjalankan server.
