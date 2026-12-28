@@ -38,5 +38,13 @@ func RunServer() {
 	app := fiber.New()
 	app.Use(cors.New())
 	app.Use(recover.New())
-	app.Use(logger.New())
+	app.Use(logger.New(logger.Config{
+		Format: "[${time}] %{ip} %{status} - %{latency} %{method} %{path}\n",
+	}))
+
+	_ = app.Group("/api")
+
+	//ini akan menjadi konfigurasi dari aplikasi ini, yang akan digunakan untuk mengatur database postgresql, cloudflare r2, jwt, middleware, dan pagination.
+	//app adalah instance dari fiber, yang akan digunakan untuk menjalankan server.
+
 }
