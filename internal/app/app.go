@@ -1,6 +1,7 @@
 package app
 
 import (
+	"context"
 	"os"
 	"os/signal"
 	"portalnews/config"
@@ -8,6 +9,7 @@ import (
 	"portalnews/lib/middleware"
 	"portalnews/lib/pagination"
 	"syscall"
+	"time"
 
 	"log"
 
@@ -68,6 +70,10 @@ func RunServer() {
 	<-quit
 
 	log.Println("Server shutdown of 5 seconds")
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+
+	app.ShutdownWithContext(ctx)
 	//ini akan menjadi konfigurasi dari aplikasi ini, yang akan digunakan untuk mengatur database postgresql, cloudflare r2, jwt, middleware, dan pagination.
 	//app adalah instance dari fiber, yang akan digunakan untuk menjalankan server.
 
