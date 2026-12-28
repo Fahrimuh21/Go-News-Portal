@@ -9,5 +9,5 @@ type LoginRequest struct {
 
 type AccessToken struct {
 	AccessToken string
-	ExpiredAt   time.Time
+	ExpiresAt   time.Time
 }

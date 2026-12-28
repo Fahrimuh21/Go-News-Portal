@@ -40,12 +40,23 @@ func (a *authService) GetUserByEmail(ctx context.Context, req entity.LoginReques
 		return nil, err
 	}
 	jwtData := entity.JwtData{
-		UserID: float64(result.ID),
+		UserId: float64(result.ID),
 		RegisteredClaims: jwt.RegisteredClaims{
 			NotBefore: jwt.NewNumericDate(time.Now().Add(time.Hour * 2)),
 		},
 	}
-	acc
+	accessToken, expiresAt, err := a.jwtToken.GenerateToken(&jwtData)
+	if err != nil {
+		code = "[SERVICE] GetUserByEmail - 3"
+		log.Errorw(code, err)
+		return nil, err
+	}
+
+	resp := entity.AccessToken{
+		AccessToken: accessToken,
+		ExpiresAt:   time.Unix(expiresAt, 0),
+	}
+	return &resp, nil
 }
 
 func NewAuthService(authRepository repository.AuthRepository, cfg *config.Config, jwtToken auth.Jwt) AuthService {
