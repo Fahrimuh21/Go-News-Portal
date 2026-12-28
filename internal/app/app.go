@@ -8,8 +8,9 @@ import (
 
 	"github.com/gofiber/fiber/v2"
 	"github.com/gofiber/fiber/v2/middleware/cors"
+	"github.com/gofiber/fiber/v2/middleware/logger"
+	"github.com/gofiber/fiber/v2/middleware/recover"
 	"github.com/rs/zerolog/log"
-	"gorm.io/gorm/logger"
 )
 
 //inisialisasi dari aplikasi untuk menjalankan server
@@ -39,7 +40,7 @@ func RunServer() {
 	app.Use(cors.New())
 	app.Use(recover.New())
 	app.Use(logger.New(logger.Config{
-		Format: "[${time}] %{ip} %{status} - %{latency} %{method} %{path}\n",
+		Format: "[${time}] ${ip} ${status} - ${latency} ${method} ${path}\n",
 	}))
 
 	_ = app.Group("/api")
