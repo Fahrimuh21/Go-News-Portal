@@ -3,6 +3,8 @@ package app
 import (
 	"portalnews/config"
 	"portalnews/lib/auth"
+	"portalnews/lib/middleware"
+	"portalnews/lib/pagination"
 
 	"github.com/rs/zerolog/log"
 )
@@ -26,4 +28,6 @@ func RunServer() {
 	}
 
 	_ = auth.NewJwt(cfg)
+	_ = middleware.NewMiddleware(cfg)
+	_ = pagination.NewPagination()
 }
