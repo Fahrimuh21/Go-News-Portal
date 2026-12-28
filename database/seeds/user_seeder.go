@@ -2,10 +2,10 @@ package seeds
 
 import (
 	"portalnews/internal/core/domain/model"
+	"portalnews/lib/conv"
 
 	"github.com/rs/zerolog/log"
 
-	"golang.org/x/crypto/bcrypt"
 	"gorm.io/gorm"
 )
 
@@ -13,7 +13,7 @@ import (
 
 // seed untuk membuat user admin di database postgresql, yang akan digunakan untuk login ke aplikasi ini.
 func SeedRoles(db *gorm.DB) {
-	bytes, err := bcrypt.GenerateFromPassword([]byte("admin123"), 14)
+	bytes, err := conv.HashPassword("admin123") //ini akan mengubah password menjadi hash menggunakan bcrypt, agar password tidak tersimpan dalam bentuk plain text di database postgresql.
 	if err != nil {
 		log.Fatal().Err(err).Msg("Failed to hash password")
 	}
