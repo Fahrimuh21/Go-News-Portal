@@ -2,10 +2,12 @@ package app
 
 import (
 	"os"
+	"os/signal"
 	"portalnews/config"
 	"portalnews/lib/auth"
 	"portalnews/lib/middleware"
 	"portalnews/lib/pagination"
+	"syscall"
 
 	"github.com/gofiber/fiber/v2"
 	"github.com/gofiber/fiber/v2/middleware/cors"
@@ -27,7 +29,7 @@ func RunServer() {
 	if cfg.R2.Endpoint != "" || cfg.R2.AccountId != "" || cfg.R2.ApiKey != "" || cfg.R2.ApiSecret != "" {
 		_, err = cfg.NewR2Client()
 		if err != nil {
-			log.Fatal().Err(err).Msg("Error configuring Cloudflare R2")
+			log.Err(err).Msg("Error configuring Cloudflare R2")
 			return
 		}
 	}
@@ -37,7 +39,7 @@ func RunServer() {
 	_ = pagination.NewPagination()    //ini akan menjadi library untuk mengatur pagination, yang akan digunakan untuk mengatur jumlah data yang ditampilkan di aplikasi ini.
 	//cfg digunakan untuk mengatur konfigurasi dari aplikasi ini, seperti database postgresql, cloudflare r2, jwt, middleware, dan pagination.
 
-	app := fiber.New()
+	app := fiber.New() //ini untuk
 	app.Use(cors.New())
 	app.Use(recover.New())
 	app.Use(logger.New(logger.Config{
@@ -55,6 +57,10 @@ func RunServer() {
 			log.Fatal().Msgf("Error starting server: %v", err)
 		}
 	}()
+
+	quit := make(chan os.Signal, 1)
+	signal.Notify(quit, os.Interrupt)
+	signal.Notify(quit, syscall.SIGTERM)
 
 	//ini akan menjadi konfigurasi dari aplikasi ini, yang akan digunakan untuk mengatur database postgresql, cloudflare r2, jwt, middleware, dan pagination.
 	//app adalah instance dari fiber, yang akan digunakan untuk menjalankan server.
