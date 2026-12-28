@@ -9,11 +9,12 @@ import (
 	"portalnews/lib/pagination"
 	"syscall"
 
+	"log"
+
 	"github.com/gofiber/fiber/v2"
 	"github.com/gofiber/fiber/v2/middleware/cors"
 	"github.com/gofiber/fiber/v2/middleware/logger"
 	"github.com/gofiber/fiber/v2/middleware/recover"
-	"github.com/rs/zerolog/log"
 )
 
 //inisialisasi dari aplikasi untuk menjalankan server
@@ -22,14 +23,14 @@ func RunServer() {
 	cfg := config.NewConfig() //ini akan menjadi konfigurasi dari aplikasi ini, yang akan digunakan untuk mengatur database postgresql, cloudflare r2, jwt, middleware, dan pagination.
 	_, err := cfg.ConnectionPostgres()
 	if err != nil {
-		log.Fatal().Msgf("Error Connecting to database : %v", err)
+		log.Fatal("Error Connecting to database : %v", err)
 		return
 	}
 	//cloudflare r2
 	if cfg.R2.Endpoint != "" || cfg.R2.AccountId != "" || cfg.R2.ApiKey != "" || cfg.R2.ApiSecret != "" {
 		_, err = cfg.NewR2Client()
 		if err != nil {
-			log.Err(err).Msg("Error configuring Cloudflare R2")
+			log.Fatal("Error configuring Cloudflare R2")
 			return
 		}
 	}
@@ -56,7 +57,7 @@ func RunServer() {
 		}
 		err := app.Listen(":" + cfg.App.AppPort) //menjalanakan server
 		if err != nil {
-			log.Fatal().Msgf("Error starting server: %v", err)
+			log.Fatal("Error starting server: %v", err)
 		}
 	}()
 
@@ -64,6 +65,9 @@ func RunServer() {
 	signal.Notify(quit, os.Interrupt)    //menangkap sinyal interrupt
 	signal.Notify(quit, syscall.SIGTERM) //menangkap sinyal sigterm yaitu sinyal penghentian dari so atau deployment
 
+	<-quit
+
+	log.Println("Server shutdown of 5 seconds")
 	//ini akan menjadi konfigurasi dari aplikasi ini, yang akan digunakan untuk mengatur database postgresql, cloudflare r2, jwt, middleware, dan pagination.
 	//app adalah instance dari fiber, yang akan digunakan untuk menjalankan server.
 
