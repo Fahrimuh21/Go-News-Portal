@@ -1,6 +1,7 @@
 package app
 
 import (
+	"os"
 	"portalnews/config"
 	"portalnews/lib/auth"
 	"portalnews/lib/middleware"
@@ -44,6 +45,16 @@ func RunServer() {
 	}))
 
 	_ = app.Group("/api")
+
+	go func() {
+		if cfg.App.AppPort == "" {
+			cfg.App.AppPort = os.Getenv("APP_PORT")
+		}
+		err := app.Listen(":" + cfg.App.AppPort)
+		if err != nil {
+			log.Fatal().Msgf("Error starting server: %v", err)
+		}
+	}()
 
 	//ini akan menjadi konfigurasi dari aplikasi ini, yang akan digunakan untuk mengatur database postgresql, cloudflare r2, jwt, middleware, dan pagination.
 	//app adalah instance dari fiber, yang akan digunakan untuk menjalankan server.
