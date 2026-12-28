@@ -39,12 +39,13 @@ func RunServer() {
 	_ = pagination.NewPagination()    //ini akan menjadi library untuk mengatur pagination, yang akan digunakan untuk mengatur jumlah data yang ditampilkan di aplikasi ini.
 	//cfg digunakan untuk mengatur konfigurasi dari aplikasi ini, seperti database postgresql, cloudflare r2, jwt, middleware, dan pagination.
 
-	app := fiber.New() //ini untuk
-	app.Use(cors.New())
-	app.Use(recover.New())
+	//code di bawah untuk
+	app := fiber.New()     //inisialisasi fiber
+	app.Use(cors.New())    //mengizinkan frontend akses api
+	app.Use(recover.New()) //menangkap panic agar ketika aplikasi berjalan tidak ada server yang berenti
 	app.Use(logger.New(logger.Config{
 		Format: "[${time}] ${ip} ${status} - ${latency} ${method} ${path}\n",
-	}))
+	})) //mencatat http request ke server
 
 	_ = app.Group("/api")
 
