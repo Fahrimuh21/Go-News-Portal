@@ -6,6 +6,8 @@ import (
 	"portalnews/lib/middleware"
 	"portalnews/lib/pagination"
 
+	"github.com/gofiber/fiber/v2"
+	"github.com/gofiber/fiber/v2/middleware/cors"
 	"github.com/rs/zerolog/log"
 )
 
@@ -30,4 +32,7 @@ func RunServer() {
 	_ = auth.NewJwt(cfg)
 	_ = middleware.NewMiddleware(cfg)
 	_ = pagination.NewPagination()
+
+	app := fiber.New()
+	app.Use(cors.New())
 }
