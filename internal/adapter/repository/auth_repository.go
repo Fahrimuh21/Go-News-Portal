@@ -20,6 +20,7 @@ type authRepository struct {
 	db *gorm.DB
 }
 
+// mencari pengguna berdasar email yang dikirim request login
 func (a *authRepository) GetUserByEmail(ctx context.Context, req entity.LoginRequest) (*entity.UserEntity, error) {
 	var modelUser model.User
 
@@ -29,6 +30,8 @@ func (a *authRepository) GetUserByEmail(ctx context.Context, req entity.LoginReq
 		log.Errorw(code, err)
 		return nil, err
 	}
+
+	//mapping ke model entity
 	resp := entity.UserEntity{
 		ID:       modelUser.ID,
 		Name:     modelUser.Name,
