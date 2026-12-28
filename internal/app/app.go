@@ -23,7 +23,7 @@ func RunServer() {
 	cfg := config.NewConfig() //ini akan menjadi konfigurasi dari aplikasi ini, yang akan digunakan untuk mengatur database postgresql, cloudflare r2, jwt, middleware, dan pagination.
 	_, err := cfg.ConnectionPostgres()
 	if err != nil {
-		log.Fatal("Error Connecting to database : %v", err)
+		log.Fatal("Error Connecting to database")
 		return
 	}
 	//cloudflare r2
@@ -57,7 +57,7 @@ func RunServer() {
 		}
 		err := app.Listen(":" + cfg.App.AppPort) //menjalanakan server
 		if err != nil {
-			log.Fatal("Error starting server: %v", err)
+			log.Fatal("Error starting server")
 		}
 	}()
 
