@@ -49,11 +49,12 @@ func RunServer() {
 
 	_ = app.Group("/api")
 
+	//menjalankan server menggunakan goroutine
 	go func() {
 		if cfg.App.AppPort == "" {
-			cfg.App.AppPort = os.Getenv("APP_PORT")
+			cfg.App.AppPort = os.Getenv("APP_PORT") //untuk nyambungin ke port
 		}
-		err := app.Listen(":" + cfg.App.AppPort)
+		err := app.Listen(":" + cfg.App.AppPort) //menjalanakan server
 		if err != nil {
 			log.Fatal().Msgf("Error starting server: %v", err)
 		}
