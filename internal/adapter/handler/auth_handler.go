@@ -11,9 +11,6 @@ import (
 	"github.com/rs/zerolog/log"
 )
 
-var err error
-var code string
-var errorResp response.ErrorResponseDefault
 var validate = validator.New()
 
 type AuthHandler interface {
@@ -27,19 +24,18 @@ type authHandler struct {
 func (a *authHandler) Login(c *fiber.Ctx) error {
 	req := request.LoginRequest{}
 	resp := response.SuccesAuthResponse{}
+	errorResp := response.ErrorResponseDefault{}
 
-	if err = c.BodyParser(&req); err != nil {
-		code = "[HANDLER] Login - 1"
-		log.Err(code, err)
+	if err := c.BodyParser(&req); err != nil {
+		log.Error().Err(err).Str("code", "[HANDLER] Login - 1").Msg("failed to parse login request")
 		errorResp.Meta.Status = false
 		errorResp.Meta.Message = err.Error()
 
 		return c.Status(fiber.StatusBadRequest).JSON(errorResp)
 	}
 
-	if err = validate.Struct(req); err != nil {
-		code = "[HANDLER] Login - 2"
-		log.Err(code, err)
+	if err := validate.Struct(req); err != nil {
+		log.Error().Err(err).Str("code", "[HANDLER] Login - 2").Msg("invalid login request")
 		errorResp.Meta.Status = false
 		errorResp.Meta.Message = err.Error()
 
@@ -53,17 +49,20 @@ func (a *authHandler) Login(c *fiber.Ctx) error {
 
 	result, err := a.authService.GetUserByEmail(c.Context(), reqLogin)
 	if err != nil {
-		code = "[HANDLER] Login - 3"
-		log.Err(code, err)
+		log.Error().Err(err).Str("code", "[HANDLER] Login - 3").Msg("login failed")
 		errorResp.Meta.Status = false
 		errorResp.Meta.Message = err.Error()
 
 		return c.Status(fiber.StatusBadRequest).JSON(errorResp)
 	}
-	resp.Message.Status = true
-	resp.Meta
+	resp.Meta.Status = true
+	resp.Meta.Message = "Login successful"
+	resp.AccessToken = result.AccessToken
+	resp.ExpiresAt = result.ExpiresAt.Unix()
+
+	return c.Status(fiber.StatusOK).JSON(resp)
 }
 
-func NewAuthHandler(authService service.AuthService) authHandler {
+func NewAuthHandler(authService service.AuthService) AuthHandler {
 	return &authHandler{authService: authService}
 }

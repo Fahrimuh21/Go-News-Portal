@@ -2,6 +2,7 @@ package service
 
 import (
 	"context"
+	"errors"
 	"portalnews/config"
 	"portalnews/internal/adapter/repository"
 	"portalnews/internal/core/domain/entity"
@@ -37,7 +38,7 @@ func (a *authService) GetUserByEmail(ctx context.Context, req entity.LoginReques
 	if checkPass := conv.CheckPasswordHash(req.Password, result.Password); !checkPass {
 		code = "[SERVICE] GetUserByEmail - 2"
 		log.Errorw(code, "invalid password")
-		return nil, err
+		return nil, errors.New("invalid email or password")
 	}
 	jwtData := entity.JwtData{
 		UserId: float64(result.ID),

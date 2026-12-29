@@ -46,18 +46,15 @@ func (o *Options) VerifyAccessToken(token string) (*entity.JwtData, error) {
 	}
 
 	if !parsedToken.Valid {
-		claim, ok := parsedToken.Claims.(jwt.MapClaims)
-		if !ok || !parsedToken.Valid {
-			return nil, jwt.ErrTokenInvalidClaims
-		}
-
-		jwtData := &entity.JwtData{
-			UserId: claim["user_id"].(float64),
-		}
-		return jwtData, nil
+		return nil, jwt.ErrTokenInvalidClaims
 	}
 
-	return nil, fmt.Errorf("invalid token")
+	claims, ok := parsedToken.Claims.(*entity.JwtData)
+	if !ok {
+		return nil, jwt.ErrTokenInvalidClaims
+	}
+
+	return claims, nil
 }
 
 func NewJwt(cfg *config.Config) Jwt {
