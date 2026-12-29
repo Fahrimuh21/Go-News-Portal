@@ -26,6 +26,7 @@ func (a *authHandler) Login(c *fiber.Ctx) error {
 	resp := response.SuccesAuthResponse{}
 	errorResp := response.ErrorResponseDefault{}
 
+	//jika tidak bisa memparsing request login
 	if err := c.BodyParser(&req); err != nil {
 		log.Error().Err(err).Str("code", "[HANDLER] Login - 1").Msg("failed to parse login request")
 		errorResp.Meta.Status = false
@@ -34,6 +35,7 @@ func (a *authHandler) Login(c *fiber.Ctx) error {
 		return c.Status(fiber.StatusBadRequest).JSON(errorResp)
 	}
 
+	//jika login request nya ga sama
 	if err := validate.Struct(req); err != nil {
 		log.Error().Err(err).Str("code", "[HANDLER] Login - 2").Msg("invalid login request")
 		errorResp.Meta.Status = false
@@ -42,11 +44,13 @@ func (a *authHandler) Login(c *fiber.Ctx) error {
 		return c.Status(fiber.StatusBadRequest).JSON(errorResp)
 	}
 
+	//mapping ke entity
 	reqLogin := entity.LoginRequest{
 		Email:    req.Email,
 		Password: req.Password,
 	}
 
+	//pengecekan kembali apakah valid
 	result, err := a.authService.GetUserByEmail(c.Context(), reqLogin)
 	if err != nil {
 		log.Error().Err(err).Str("code", "[HANDLER] Login - 3").Msg("login failed")
@@ -55,6 +59,8 @@ func (a *authHandler) Login(c *fiber.Ctx) error {
 
 		return c.Status(fiber.StatusBadRequest).JSON(errorResp)
 	}
+
+	//ini ketika succes
 	resp.Meta.Status = true
 	resp.Meta.Message = "Login successful"
 	resp.AccessToken = result.AccessToken

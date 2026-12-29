@@ -5,6 +5,9 @@ import (
 	"os"
 	"os/signal"
 	"portalnews/config"
+	"portalnews/internal/adapter/handler"
+	"portalnews/internal/adapter/repository"
+	"portalnews/internal/core/service"
 	"portalnews/lib/auth"
 	"portalnews/lib/middleware"
 	"portalnews/lib/pagination"
@@ -23,7 +26,7 @@ import (
 
 func RunServer() {
 	cfg := config.NewConfig() //ini akan menjadi konfigurasi dari aplikasi ini, yang akan digunakan untuk mengatur database postgresql, cloudflare r2, jwt, middleware, dan pagination.
-	_, err := cfg.ConnectionPostgres()
+	db, err := cfg.ConnectionPostgres()
 	if err != nil {
 		log.Fatal("Error Connecting to database")
 		return
@@ -37,10 +40,19 @@ func RunServer() {
 		}
 	}
 
-	_ = auth.NewJwt(cfg)              //ini akan menjadi library untuk mengatur JWT, yang akan digunakan untuk autentikasi dan otorisasi di aplikasi ini.
+	jwt := auth.NewJwt(cfg)           //ini akan menjadi library untuk mengatur JWT, yang akan digunakan untuk autentikasi dan otorisasi di aplikasi ini.
 	_ = middleware.NewMiddleware(cfg) //ini akan menjadi library untuk mengatur middleware, yang akan digunakan untuk mengatur request dan response di aplikasi ini.
 	_ = pagination.NewPagination()    //ini akan menjadi library untuk mengatur pagination, yang akan digunakan untuk mengatur jumlah data yang ditampilkan di aplikasi ini.
 	//cfg digunakan untuk mengatur konfigurasi dari aplikasi ini, seperti database postgresql, cloudflare r2, jwt, middleware, dan pagination.
+
+	//Repository
+	authRepo := repository.NewAuthRepository(db.DB)
+
+	//service
+	authService := service.NewAuthService(authRepo, cfg, jwt)
+
+	//Handler
+	authHandler := handler.NewAuthHandler(authService)
 
 	//code di bawah untuk
 	app := fiber.New()     //inisialisasi fiber
@@ -50,7 +62,8 @@ func RunServer() {
 		Format: "[${time}] ${ip} ${status} - ${latency} ${method} ${path}\n",
 	})) //mencatat http request ke server
 
-	_ = app.Group("/api")
+	api := app.Group("/api")
+	api.Post("/login", authHandler.Login)
 
 	//menjalankan server menggunakan goroutine
 	go func() {
