@@ -56,7 +56,9 @@ func (a *authHandler) Login(c *fiber.Ctx) error {
 		log.Error().Err(err).Str("code", "[HANDLER] Login - 3").Msg("login failed")
 		errorResp.Meta.Status = false
 		errorResp.Meta.Message = err.Error()
-
+		if err.Error() == "invalid email or password" {
+			return c.Status(fiber.StatusUnauthorized).JSON(errorResp)
+		}
 		return c.Status(fiber.StatusBadRequest).JSON(errorResp)
 	}
 
