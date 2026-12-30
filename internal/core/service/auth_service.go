@@ -37,7 +37,8 @@ func (a *authService) GetUserByEmail(ctx context.Context, req entity.LoginReques
 	}
 	if checkPass := conv.CheckPasswordHash(req.Password, result.Password); !checkPass {
 		code = "[SERVICE] GetUserByEmail - 2"
-		log.Errorw(code, "invalid password")
+		err = errors.New("Invalid Password")
+		log.Errorw(code, err)
 		return nil, errors.New("invalid email or password")
 	}
 	jwtData := entity.JwtData{

@@ -118,6 +118,13 @@ Saat berjalan, aplikasi akan:
 3. Mencoba koneksi ke PostgreSQL.
 4. Menghentikan proses jika koneksi database gagal.
 
+Untuk pengujian development, aplikasi membuat akun admin jika email tersebut belum ada:
+
+```text
+Email: admin@gmail.com
+Password: 12345678
+```
+
 ## Build
 
 Untuk membuat binary:
